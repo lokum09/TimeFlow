@@ -1,0 +1,1 @@
+setx /M TIMEFLOW_TOKEN ""

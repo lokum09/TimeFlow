@@ -1,0 +1,34 @@
+{
+  "id": "timeflow",
+  "name": "timeflow",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "create:dev": "npx tfx-cli extension create --rev-version --manifest-globs vss-extension.json --overrides-file ./configs/dev.json --root ./ --output-path ./output",
+    "publish:dev": "npx tfx-cli extension publish --publisher toolski --vsix ./output/toolski.timeflow-dev-1.0.5.vsix --auth-type pat --token $TIMEFLOW_TOKEN",
+    "pub:dev": "npx -y tfx-cli extension publish --share-with lokum09 --publisher toolski --overrides-file ./configs/dev.json --rev-version --auth-type pat --token $TIMEFLOW_TOKEN --output-path ./output",
+    "pub": "npx -y tfx-cli extension publish --share-with lokum09 --publisher toolski --overrides-file ./configs/prod.json --auth-type pat --token $TIMEFLOW_TOKEN --output-path ./output"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lokum09/TimeFlow.git" 
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lokum09/TimeFlow/issues"
+  },
+  "homepage": "https://github.com/lokum09/TimeFlow#readme",
+  "dependencies": {
+    "azure-devops-extension-sdk": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "@types/q": "^1.5.8",
+    "tfx-cli": "^0.22.6"
+  }
+}

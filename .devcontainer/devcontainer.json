@@ -1,0 +1,23 @@
+{
+  "name": "Simple tfx-cli Dev Container",
+
+  // 👇 Use a prebuilt base image with Node.js
+  // Wybieramy gotowy obraz z Node.js (np. 18)
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:latest",
+
+  // 👇 Where your project will be inside container
+  "workspaceFolder": "/workspace",
+
+  // 👇 Once container is created, install tfx-cli
+  // Po starcie instalujemy tfx-cli globalnie
+  "postCreateCommand": "npm install azure-devops-extension-sdk --save && npm install tfx-cli --save-dev",
+
+  // 👇 (opcjonalne) rozszerzenia VS Code do zainstalowania
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azure-devops.azure-pipelines"
+      ]
+    }
+  }
+}
